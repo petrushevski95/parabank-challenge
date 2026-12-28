@@ -16,13 +16,17 @@ Precondition: a registered user with a checking account is logged in.
 5. Click **"Transfer Funds"**.
 6. In **"From account #"**, select the savings account.
 7. In **"to account #"**, select the checking account.
-8. In **"Amount"**, enter an amount higher than the savings account balance, such as `1000`.
+8. In **"Amount"**, enter an amount higher than the savings account balance.
 9. Click **"Transfer"**. The **"Transfer Complete!"** message is shown.
 10. Click **"Accounts Overview"** and check both balances.
 11. Click the savings account number, then click the **"Funds Transfer Sent"** transaction and check its details.
 
 **Actual behaviour:**
-The transfer is completed. The savings account balance changes from $10.00 to -$990.00, and the checking account balance changes from $90.00 to $1,090.00. The transfer is also recorded in the savings account as a "Funds Transfer Sent" debit of $1,000.00.
+The transfer is completed, although the savings account does not have enough money. For example, with an amount of $1,000.00:
+
+- The savings account balance changes from $10.00 to -$990.00.
+- The checking account balance changes from $90.00 to $1,090.00.
+- The savings account shows a "Funds Transfer Sent" transaction of $1,000.00.
 
 Video: https://jam.dev/c/f31a0160-e022-49ea-844d-2573b17805ea
 
