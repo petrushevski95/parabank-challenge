@@ -57,20 +57,20 @@ Precondition: a registered user, logged out of ParaBank.
 
 1. Open https://parabank.parasoft.com/parabank/index.htm.
 2. In **"Username"**, enter the registered user's username.
-3. In **"Password"**, enter an incorrect password, such as `wrongpassword`.
+3. In **"Password"**, enter an incorrect password.
 4. Click **"Log In"**.
 5. Check the name in the **"Welcome"** message and the accounts in **"Accounts Overview"**.
 6. Click **"Log Out"**.
 7. Repeat steps 2–6 with a different incorrect password.
-8. Repeat steps 2–5 with a username that does not exist, such as `AAAAAAAAAAAAAAA`, and any password.
+8. Repeat steps 2–5 with a username that does not exist and any password.
 
 **Actual behaviour:**
-All three logins succeed, and no error is shown. In the video, the first incorrect password opens the registered user's own account. The second one opens the account of another customer, John Smith, with a balance of $5,022.93. The username that does not exist opens the accounts of a third customer. The customer can be different each time.
+Each login attempt succeeds without displaying any error message. Despite using incorrect or non-existent credentials, the user is logged in, often to another user's account. The account accessed may vary between login attempts.
 
 Video: https://jam.dev/c/4bc9c1df-9a07-47e5-bb21-84a5f9b367f7
 
 **Expected behaviour:**
-All three logins are rejected with a clear message, such as "The username and password could not be verified". The user stays logged out, and no customer data is shown.
+When incorrect or non-existent credentials are provided, the login attempt should fail and the user should not be granted access to any account. An error message should be displayed, indicating that the credentials are invalid, such as "The username and password could not be verified."
 
 **Severity:** Critical. Anyone can access another customer's account without valid credentials.
 
