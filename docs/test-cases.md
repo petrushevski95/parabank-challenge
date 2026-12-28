@@ -83,7 +83,7 @@
 | **Preconditions** | 1. A newly registered user is logged in.<br>2. The user has a checking account with at least $25.00 and a new savings account.<br>3. The balances of both accounts are noted. |
 | **Test Data** | Amount: the savings balance plus $0.01, such as `10.01` if the balance is $10.00<br>From: savings account<br>To: checking account |
 | **Steps** | 1. Click "Transfer Funds".<br>2. In "Amount", enter the savings balance plus $0.01.<br>3. In "From account #", select the savings account.<br>4. In "to account #", select the checking account.<br>5. Click "Transfer".<br>6. Click "Accounts Overview" and check both balances. |
-| **Expected Result** | The transfer is rejected with a clear message, such as "Insufficient funds". Both balances stay the same. |
+| **Expected Result** | The transfer is rejected with a clear "Insufficient funds" message. Both balances stay the same. |
 | **Actual Result** |  |
 | **Status** | Not Run |
 

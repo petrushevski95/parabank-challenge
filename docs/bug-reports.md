@@ -31,7 +31,7 @@ The transfer is completed, although the savings account does not have enough mon
 Video: https://jam.dev/c/f31a0160-e022-49ea-844d-2573b17805ea
 
 **Expected behaviour:**
-The transfer is rejected with a clear message, such as "Insufficient funds". Both balances stay the same, and no transaction is recorded.
+The transfer is rejected with a clear "Insufficient funds" message. Both balances stay the same, and no transaction is recorded.
 
 **Severity:** Critical. Users can move money they do not have, which makes account balances incorrect.
 
@@ -97,7 +97,7 @@ Precondition: a registered user is logged in and has a checking account with a b
 1. Click **"Accounts Overview"** and note the balance of the checking account.
 2. Click **"Bill Pay"**.
 3. Fill in **"Payee Name"**, **"Address"**, **"City"**, **"State"**, **"Zip Code"** and **"Phone #"** with any valid details.
-4. In **"Account #"** and **"Verify Account #"**, enter the same payee account number, such as `24888`.
+4. In **"Account #"** and **"Verify Account #"**, enter the same valid payee account number in both fields.
 5. In **"Amount"**, enter `49`.
 6. In **"From account #"**, select the checking account.
 7. Click **"Send Payment"**. The **"Bill Payment Complete"** message is shown.
@@ -137,7 +137,7 @@ Precondition: a registered user is logged in and has a checking account with a b
 1. Click **"Accounts Overview"** and note the balance of the checking account.
 2. Click **"Request Loan"**.
 3. In **"Loan Amount"**, enter `500`.
-4. In **"Down Payment"**, enter an amount higher than the balance, such as `200`.
+4. In **"Down Payment"**, enter an amount greater than the available balance.
 5. In **"From account #"**, select the checking account.
 6. Click **"Apply Now"** and check the **"Status"**. If it is **"Denied"**, repeat steps 2–6 with a different loan amount.
 7. Click **"Accounts Overview"** and check the balances.
@@ -166,7 +166,7 @@ The loan request is rejected with a clear message that the balance is too low fo
 ## 5. Find Transactions accepts invalid dates and shows "NaN-NaN-NaN" and "undefined" in the results
 
 **Problem:**
-The date searches in Find Transactions accept dates that do not exist, such as 99-99-2026. Instead of an error message, the user sees a Transaction Results table with one row that contains "NaN-NaN-NaN" as the date and "undefined" as the transaction. The same row also appears when a valid date has no transactions.
+The date searches in Find Transactions accept dates that do not exist. Instead of an error message, the user sees a Transaction Results table with one row that contains "NaN-NaN-NaN" as the date and "undefined" as the transaction. The same row also appears when a valid date has no transactions.
 
 **Steps to reproduce:**
 
@@ -180,7 +180,7 @@ Precondition: a registered user is logged in and has an account with at least on
 6. Click **"Find Transactions"** in the left menu and select the same account.
 7. In **"Find by Date Range"**, enter `99-99-2026` in both date fields.
 8. Click the **"Find Transactions"** button under those fields and check the results.
-9. To compare, repeat both searches with valid dates that include the transaction, such as `12-28-2026` for the date and `12-27-2026` to `12-28-2026` for the range.
+9. To compare, repeat both searches with valid dates that include the transaction.
 
 **Actual behaviour:**
 With the invalid dates, both searches open Transaction Results with one row: "NaN-NaN-NaN" in the Date column and "undefined" in the Transaction column. No message says that the date is invalid. Clicking "undefined" opens an error page: "Could not find transaction # undefined". With the valid dates, both searches show the transaction correctly.
@@ -188,7 +188,7 @@ With the invalid dates, both searches open Transaction Results with one row: "Na
 Video: https://jam.dev/c/b7eef83b-e74c-4cef-ad2d-36b1ea78da18
 
 **Expected behaviour:**
-The search is not started, and a clear message is shown next to the incorrect field, such as "Invalid date". The form already shows "Invalid date format" when one of the dates in the date range is empty. If a valid date has no transactions, a message such as "No transactions found" is shown.
+The search is not started, and a clear validation message indicating that the date is invalid is shown next to the incorrect field. The form already shows "Invalid date format" when one of the dates in the date range is empty. If a valid date has no transactions, the message "No transactions found" is shown.
 
 **Severity:** Low. No money or data is affected, but the results are confusing and look like a real transaction row.
 
