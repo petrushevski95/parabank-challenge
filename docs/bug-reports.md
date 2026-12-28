@@ -174,16 +174,16 @@ Precondition: a registered user is logged in and has an account with at least on
 
 1. Click **"Find Transactions"**.
 2. In **"Select an account"**, select the account that has the transaction.
-3. In **"Find by Date"**, enter `99-99-2026`.
+3. In **"Find by Date"**, enter a date that does not exist.
 4. Click the **"Find Transactions"** button under that field and check the results.
 5. Click **"undefined"** in the results.
 6. Click **"Find Transactions"** in the left menu and select the same account.
-7. In **"Find by Date Range"**, enter `99-99-2026` in both date fields.
+7. In **"Find by Date Range"**, enter a date that does not exist in both date fields.
 8. Click the **"Find Transactions"** button under those fields and check the results.
 9. To compare, repeat both searches with valid dates that include the transaction.
 
 **Actual behaviour:**
-With the invalid dates, both searches open Transaction Results with one row: "NaN-NaN-NaN" in the Date column and "undefined" in the Transaction column. No message says that the date is invalid. Clicking "undefined" opens an error page: "Could not find transaction # undefined". With the valid dates, both searches show the transaction correctly.
+With an invalid date, e.g. 99-99-2026, both searches open Transaction Results with one row: "NaN-NaN-NaN" in the Date column and "undefined" in the Transaction column. No message says that the date is invalid. Clicking "undefined" opens an error page: "Could not find transaction # undefined". With the valid dates, both searches show the transaction correctly.
 
 Video: https://jam.dev/c/b7eef83b-e74c-4cef-ad2d-36b1ea78da18
 
