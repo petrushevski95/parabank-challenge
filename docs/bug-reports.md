@@ -98,19 +98,19 @@ Precondition: a registered user is logged in and has a checking account with a b
 2. Click **"Bill Pay"**.
 3. Fill in **"Payee Name"**, **"Address"**, **"City"**, **"State"**, **"Zip Code"** and **"Phone #"** with any valid details.
 4. In **"Account #"** and **"Verify Account #"**, enter the same valid payee account number in both fields.
-5. In **"Amount"**, enter `49`.
+5. In **"Amount"**, enter an amount within the available balance.
 6. In **"From account #"**, select the checking account.
 7. Click **"Send Payment"**. The **"Bill Payment Complete"** message is shown.
 8. Click **"Accounts Overview"** and check the balance of the checking account.
 9. Click the checking account number and check its transactions.
 
 **Actual behaviour:**
-The "Bill Payment Complete" message says that the payment of $49.00 was successful. The checking account balance stays at $100.00, and the account shows "No transactions found."
+The "Bill Payment Complete" message says that the payment was successful. For example, after a payment of $49.00, the checking account balance stays at $100.00, and the account shows "No transactions found."
 
 Video: https://jam.dev/c/4a9b9495-03ed-4981-8e5f-80d2d09ca865
 
 **Expected behaviour:**
-The account balance decreases by $49.00, and the payment appears in the list of transactions. If the payment cannot be processed, an error message is shown instead of a confirmation.
+The account balance decreases by the payment amount, and the payment appears in the list of transactions. If the payment cannot be processed, an error message is shown instead of a confirmation.
 
 **Severity:** Critical. Bills are not paid even though the user is told they are, and there is no record of the payment.
 
