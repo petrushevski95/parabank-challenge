@@ -70,7 +70,7 @@ Each login attempt succeeds without displaying any error message. Despite using 
 Video: https://jam.dev/c/4bc9c1df-9a07-47e5-bb21-84a5f9b367f7
 
 **Expected behaviour:**
-When incorrect or non-existent credentials are provided, the login attempt should fail and the user should not be granted access to any account. An error message should be displayed, indicating that the credentials are invalid, such as "The username and password could not be verified."
+When incorrect or non-existent credentials are provided, the login attempt should fail and the user should not be granted access to any account. An error message should be displayed, indicating that the credentials are invalid: "The username and password could not be verified."
 
 **Severity:** Critical. Anyone can access another customer's account without valid credentials.
 
