@@ -72,18 +72,18 @@
 
 ---
 
-## TC-005: Transfer $0.01 more than the available balance
+## TC-005: Attempt to transfer more than the available balance
 
 | Field | Details |
 |---|---|
 | **Test Case ID** | TC-005 |
-| **Title** | Transfer $0.01 more than the available balance |
+| **Title** | Attempt to transfer more than the available balance |
 | **Requirement** | A user cannot transfer more than the available balance |
 | **Priority** | Critical |
-| **Preconditions** | 1. A newly registered user is logged in.<br>2. The user has a checking account with at least $25.00 and a new savings account.<br>3. The balances of both accounts are noted. |
-| **Test Data** | Amount: the savings balance plus $0.01 (`10.01` if the balance is $10.00)<br>From: savings account<br>To: checking account |
-| **Steps** | 1. Click "Transfer Funds".<br>2. In "Amount", enter the savings balance plus $0.01.<br>3. In "From account #", select the savings account.<br>4. In "to account #", select the checking account.<br>5. Click "Transfer".<br>6. Click "Accounts Overview" and check both balances. |
-| **Expected Result** | The transfer is rejected with a clear "Insufficient funds" message. Both balances stay the same. |
+| **Preconditions** | 1. The user is logged in.<br>2. The user has a checking account and a savings account.<br>3. The current balance of each account is known. |
+| **Test Data** | Amount: savings account balance + $0.01 (`10.01` when the balance is $10.00)<br>From: savings account<br>To: checking account |
+| **Steps** | 1. Click "Transfer Funds".<br>2. In "Amount", enter an amount $0.01 greater than the savings account balance.<br>3. In "From account #", select the savings account.<br>4. In "to account #", select the checking account.<br>5. Click "Transfer".<br>6. Click "Accounts Overview" and check both account balances. |
+| **Expected Result** | The transfer is rejected with a clear "Insufficient funds" message. Both account balances remain unchanged. |
 | **Actual Result** |  |
 | **Status** | Not Run |
 
