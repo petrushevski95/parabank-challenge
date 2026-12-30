@@ -25,8 +25,3 @@ pages/       page objects, one class per page
 test-data/   creates a unique user for each test
 tests/       UI and API tests
 ```
-
-## Test approach
-
-- **Page Object Model:** locators and page actions are in `pages/`, and checks are in the tests.
-- **Test data:** every test registers its own user, so the tests do not depend on each other.
