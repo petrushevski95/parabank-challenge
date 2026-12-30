@@ -128,7 +128,7 @@ The account balance decreases by the payment amount, and the payment appears in 
 ## 4. Request Loan accepts a down payment higher than the available balance, leaving the account negative
 
 **Problem:**
-Request Loan does not check whether the account has enough money for the down payment. The loan can be approved even when the down payment is higher than the balance, and the account goes negative.
+Request Loan can approve a loan even when the down payment is higher than the account balance. The down payment is still taken, and the account goes negative.
 
 **Steps to reproduce:**
 
@@ -143,16 +143,16 @@ Precondition: a registered user is logged in and has a checking account with a b
 7. Click **"Accounts Overview"** and check the balances.
 
 **Actual behaviour:**
-The loan is approved. The checking account balance changes from $100.00 to -$100.00, and a new loan account with $500.00 is created. In the video, a first request for $400.00 with the same down payment is denied, and the request for $500.00 is approved.
+The loan is approved, although the account does not have enough money for the down payment. For example, with a balance of $100.00, a loan amount of $500.00 and a down payment of $200.00, the down payment is taken and the checking account balance changes from $100.00 to -$100.00.
 
 Video: https://jam.dev/c/df38256b-9db0-4a87-a243-9ff446ecd04e
 
 **Expected behaviour:**
-The loan request is rejected with a clear message that the balance is too low for the down payment. The balance stays the same, and no loan account is created.
+The loan request is denied with the message "You do not have sufficient funds for the given down payment." The balance stays the same, and no loan account is created.
 
-**Severity:** High. Users can get a loan without having the money for the down payment, and the account balance goes negative.
+**Severity:** Critical. Users can get a loan without having the money for the down payment, and the account balance goes negative.
 
-**Priority:** High. Request Loan is a core banking feature, and the bug can be reproduced through normal use.
+**Priority:** Critical. Request Loan is a core banking feature, and the bug can be reproduced through normal use.
 
 **Environment:**
 - URL: https://parabank.parasoft.com/parabank/requestloan.htm
