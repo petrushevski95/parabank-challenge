@@ -22,6 +22,6 @@ The automated tests use Playwright and TypeScript.
 ```
 docs/        test cases and bug reports
 pages/       page objects, one class per page
-test-data/   creates a unique user for each test
+test-data/   contains reusable data used across the tests
 tests/       UI and API tests
 ```
