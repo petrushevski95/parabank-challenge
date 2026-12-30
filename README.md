@@ -55,6 +55,3 @@ tests/       UI and API tests
 
 - **Page Object Model:** locators and page actions are in `pages/`, and checks are in the tests.
 - **Test data:** every test registers its own user, so the tests do not depend on each other.
-- **Balances:** starting balances can change, so the tests read them first and then check the difference.
-- **API test:** the user is registered in the browser because the API has no registration request.
-  Everything after that uses the API.
