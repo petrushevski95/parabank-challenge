@@ -58,10 +58,3 @@ tests/       UI and API tests
 - **Balances:** starting balances can change, so the tests read them first and then check the difference.
 - **API test:** the user is registered in the browser because the API has no registration request.
   Everything after that uses the API.
-
-## Known issues
-
-- ParaBank is a public site and all visitors share its settings. If a UI test fails,
-  check that Data Access Mode is still JDBC and run the test again.
-- The test cases have not been run yet, so their status is "Not Run".
-- The bugs were found with Data Access Mode set to SOAP. Some may behave differently in JDBC.
