@@ -1,7 +1,7 @@
 # ParaBank Testing
 
-Manual and automated testing of [ParaBank](https://parabank.parasoft.com/parabank/index.htm),
-a demo banking website. The automated tests use Playwright and TypeScript.
+Manual and automated testing of [ParaBank](https://parabank.parasoft.com/parabank/index.htm).
+The automated tests use Playwright and TypeScript.
 
 ## Documents
 
