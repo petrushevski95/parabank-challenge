@@ -17,31 +17,6 @@ a demo banking website. The automated tests use Playwright and TypeScript.
 | `transfer-funds.spec.ts` | UI   | A user transfers $10 and both balances are updated                    |
 | `api-transfer.spec.ts`   | API  | A transfer request moves $10 between two accounts                     |
 
-## How to run
-
-You need Node.js 20 or newer.
-
-1. Clone the repository and open its folder.
-2. Install the packages and the browser:
-
-   ```
-   npm install
-   npx playwright install chromium
-   ```
-
-3. Open the [Admin Page](https://parabank.parasoft.com/parabank/admin.htm),
-   set **Data Access Mode** to **JDBC** and click **Submit**.
-4. Run the tests:
-
-   ```
-   npm test
-   ```
-
-Other commands:
-
-- `npm run test:headed` runs the tests in a visible browser
-- `npm run report` opens the HTML report
-
 ## Project structure
 
 ```
